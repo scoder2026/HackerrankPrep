@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HackerRank Cheat Sheet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{display:flex;font-family:system-ui,sans-serif;background:#1e1e2e;color:#cdd6f4;min-height:100vh}
+#sidebar{width:240px;min-width:240px;background:#181825;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;padding:12px 8px;border-right:1px solid #313244;z-index:10}
+#main{margin-left:240px;padding:24px 32px;flex:1;max-width:960px}
+#search{width:100%;padding:7px 10px;background:#24273a;border:1px solid #313244;color:#cdd6f4;border-radius:6px;margin-bottom:10px;font-size:13px}
+#search:focus{outline:none;border-color:#585b70}
+.toc-group{margin-bottom:10px}
+.toc-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px 2px;display:block}
+a.toc-link{display:block;padding:3px 8px 3px 14px;font-size:12px;color:#a6adc8;text-decoration:none;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.toc-link:hover,a.toc-link.active{background:#313244;color:#cdd6f4}
+.section{margin-bottom:14px;border-radius:8px;border:1px solid #313244;overflow:hidden}
+.sec-hdr{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#24273a;cursor:pointer;user-select:none}
+.sec-hdr:hover{background:#2a2d3e}
+.sec-title{font-size:14px;font-weight:600;color:#e6e0f8;flex:1}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.08);white-space:nowrap}
+.arrow{font-size:11px;color:#585b70;transition:transform .18s}
+.collapsed .arrow{transform:rotate(-90deg)}
+.sec-body{padding:14px 16px;background:#1e1e2e}
+.collapsed .sec-body{display:none}
+.cw{position:relative;margin-bottom:10px}
+pre{background:#11111b;padding:13px 14px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.6;font-family:'SF Mono','Fira Code',Consolas,monospace;white-space:pre}
+.cp{position:absolute;top:7px;right:7px;background:#313244;color:#cdd6f4;border:none;padding:3px 9px;border-radius:4px;font-size:11px;cursor:pointer}
+.cp:hover{background:#45475a}
+.ctrl{display:flex;gap:8px;margin-bottom:16px}
+.cbtn{background:#313244;color:#cdd6f4;border:none;padding:5px 13px;border-radius:5px;cursor:pointer;font-size:12px}
+.cbtn:hover{background:#45475a}
+.hidden{display:none!important}
+h1{font-size:18px;font-weight:700;color:#e6e0f8;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #313244}
+
+.prac-bar{background:#1e1e2e;padding:6px 16px;border-top:1px solid #313244}
+.prac-btn{background:#313244;color:#cdd6f4;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;margin-right:6px}
+.prac-btn:hover{background:#45475a}
+.prac-btn.run{background:#1e6b3c;color:#a6e3a1}
+.prac-btn.run:hover{background:#25854a}
+.practice-panel{border-top:1px solid #313244;background:#181825;padding:16px}
+.practice-panel.hidden{display:none}
+.prob-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prob-num{font-size:12px;color:#6c7086}
+.prob-q{font-size:14px;color:#cdd6f4;margin-bottom:12px;line-height:1.5}
+.code-area{width:100%;min-height:110px;background:#11111b;color:#cdd6f4;border:1px solid #313244;border-radius:6px;padding:12px;font-family:'SF Mono','Fira Code',Consolas,monospace;font-size:13px;line-height:1.6;resize:vertical}
+.code-area:focus{outline:none;border-color:#585b70}
+.prac-actions{display:flex;align-items:center;margin:10px 0 8px;flex-wrap:wrap;gap:6px}
+.prac-output{font-family:monospace;font-size:13px;padding:10px 12px;border-radius:6px;white-space:pre-wrap;display:none;margin-top:8px}
+.prac-output.correct{background:#1e3a2a;color:#a6e3a1;border:1px solid #2d5a3d}
+.prac-output.wrong{background:#3a1e1e;color:#f38ba8;border:1px solid #5a2d2d}
+.prac-output.error{background:#3a2a1e;color:#fab387;border:1px solid #5a3d2d}
+.prac-hint{font-size:13px;color:#f9e2af;background:#2a2510;border:1px solid #4a3d10;border-radius:6px;padding:8px 12px;margin-top:6px;display:none}
+.mc-options{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mc-opt{background:#24273a;border:1px solid #313244;color:#cdd6f4;padding:9px 14px;border-radius:6px;cursor:pointer;text-align:left;font-size:13px}
+.mc-opt:hover{background:#2a2d3e;border-color:#585b70}
+.mc-opt.correct{background:#1e3a2a;border-color:#2d5a3d;color:#a6e3a1}
+.mc-opt.wrong{background:#3a1e1e;border-color:#5a2d2d;color:#f38ba8}
+.prac-loading{color:#6c7086;font-size:13px;padding:8px 0}
+</style>
+</head>
+<body>
+<nav id="sidebar">
+  <input id="search" type="text" placeholder="Search sections...">
+  <div class="toc-group">
+<span class="toc-label" style="color:#89b4fa">Python Basics</span>
+<a class="toc-link" href="#variables-data-types">VARIABLES &amp; DATA TYPES</a>
+<a class="toc-link" href="#if-elif-else">IF / ELIF / ELSE</a>
+<a class="toc-link" href="#for-loops">FOR LOOPS</a>
+<a class="toc-link" href="#functions">FUNCTIONS</a>
+<a class="toc-link" href="#lists">LISTS</a>
+<a class="toc-link" href="#dictionaries">DICTIONARIES</a>
+<a class="toc-link" href="#strings">STRINGS</a>
+<a class="toc-link" href="#tuples">TUPLES</a>
+<a class="toc-link" href="#while-true-break-pattern">WHILE TRUE + BREAK PATTERN</a>
+<a class="toc-link" href="#pattern-sliding-window-check-every-chunk-of-fixed-size">PATTERN: SLIDING WINDOW — check every chunk of fixed size</a>
+<a class="toc-link" href="#strings-single-vs-double-quotes">STRINGS — SINGLE vs DOUBLE QUOTES</a>
+</div>
+<div class="toc-group">
+<span class="toc-label" style="color:#fab387">Patterns & Algorithms</span>
+<a class="toc-link" href="#return-len-partial-marks-strategy">RETURN LEN — PARTIAL MARKS STRATEGY</a>
+<a class="toc-link" href="#brute-force-get-partial-marks-first">BRUTE FORCE — GET PARTIAL MARKS FIRST</a>
+<a class="toc-link" href="#type-hints-reading-function-signatures">TYPE HINTS — READING FUNCTION SIGNATURES</a>
+<a class="toc-link" href="#comparison-operators">COMPARISON OPERATORS</a>
+<a class="toc-link" href="#odd-even-check">ODD / EVEN CHECK</a>
+<a class="toc-link" href="#range-check-is-number-between-two-values">RANGE CHECK — IS NUMBER BETWEEN TWO VALUES?</a>
+<a class="toc-link" href="#division-operators">DIVISION OPERATORS</a>
+<a class="toc-link" href="#if-return-syntax">IF / RETURN SYNTAX</a>
+<a class="toc-link" href="#pattern-string-compression-run-length-encoding">PATTERN: STRING COMPRESSION (run-length encoding)</a>
+<a class="toc-link" href="#pattern-array-manipulation">PATTERN: ARRAY MANIPULATION</a>
+<a class="toc-link" href="#pattern-hashmap-find-first-duplicate">PATTERN: HASHMAP — FIND FIRST DUPLICATE</a>
+<a class="toc-link" href="#pattern-hashmap-find-most-frequent">PATTERN: HASHMAP — FIND MOST FREQUENT</a>
+<a class="toc-link" href="#sorting">SORTING</a>
+<a class="toc-link" href="#greedy-algorithms">GREEDY ALGORITHMS</a>
+<a class="toc-link" href="#heaps-priority-queues">HEAPS / PRIORITY QUEUES</a>
+<a class="toc-link" href="#big-o-complexity-reasoning">BIG O — COMPLEXITY REASONING</a>
+</div>
+<div class="toc-group">
+<span class="toc-label" style="color:#f38ba8">MS SQL</span>
+<a class="toc-link" href="#select-where-order-by">SELECT / WHERE / ORDER BY</a>
+<a class="toc-link" href="#group-by-aggregates-as">GROUP BY + AGGREGATES + AS</a>
+<a class="toc-link" href="#sql-execution-order-important-this-explains-where-vs-having">SQL EXECUTION ORDER (important — this explains WHERE vs HAVING)</a>
+<a class="toc-link" href="#joins">JOINS</a>
+<a class="toc-link" href="#having">HAVING</a>
+<a class="toc-link" href="#subqueries">SUBQUERIES</a>
+<a class="toc-link" href="#case-when-conditional-values-in-sql">CASE WHEN — CONDITIONAL VALUES IN SQL</a>
+<a class="toc-link" href="#distinct-filter-unique-values">DISTINCT — FILTER UNIQUE VALUES</a>
+<a class="toc-link" href="#string-extraction-right-left-substring">STRING EXTRACTION — RIGHT / LEFT / SUBSTRING</a>
+<a class="toc-link" href="#string-pattern-matching-like-and-regexp">STRING PATTERN MATCHING — LIKE AND REGEXP</a>
+<a class="toc-link" href="#union-stack-two-query-results-into-one-list">UNION — STACK TWO QUERY RESULTS INTO ONE LIST</a>
+<a class="toc-link" href="#pattern-top-n-reorder-subquery-required">PATTERN: TOP N + REORDER (subquery required)</a>
+<a class="toc-link" href="#database-types-when-to-use-what">DATABASE TYPES — WHEN TO USE WHAT</a>
+</div>
+<div class="toc-group">
+<span class="toc-label" style="color:#f9e2af">MS SQL vs MySQL</span>
+<a class="toc-link" href="#limiting-rows">LIMITING ROWS</a>
+<a class="toc-link" href="#order-by-inside-a-subquery">ORDER BY INSIDE A SUBQUERY</a>
+<a class="toc-link" href="#union-limit-wrap-in-parentheses-mysql-quirk">UNION + LIMIT — WRAP IN PARENTHESES (MySQL quirk)</a>
+<a class="toc-link" href="#pagination-skip-n-rows-return-next-m">PAGINATION (skip N rows, return next M)</a>
+<a class="toc-link" href="#current-date-time">CURRENT DATE / TIME</a>
+<a class="toc-link" href="#date-arithmetic">DATE ARITHMETIC</a>
+<a class="toc-link" href="#string-length">STRING LENGTH</a>
+<a class="toc-link" href="#null-replacement">NULL REPLACEMENT</a>
+<a class="toc-link" href="#string-concatenation">STRING CONCATENATION</a>
+<a class="toc-link" href="#quoting-column-table-names-with-spaces">QUOTING COLUMN / TABLE NAMES WITH SPACES</a>
+<a class="toc-link" href="#quick-swap-cheat-card">QUICK SWAP CHEAT CARD</a>
+</div>
+<div class="toc-group">
+<span class="toc-label" style="color:#cba6f7">Reasoning</span>
+<a class="toc-link" href="#type-1-pattern-recognition">TYPE 1: PATTERN RECOGNITION</a>
+<a class="toc-link" href="#type-2-logical-deduction">TYPE 2: LOGICAL DEDUCTION</a>
+<a class="toc-link" href="#type-3-word-problems-math-reasoning">TYPE 3: WORD PROBLEMS / MATH REASONING</a>
+</div>
+<div class="toc-group">
+<span class="toc-label" style="color:#cba6f7">Prompt Engineering</span>
+<a class="toc-link" href="#core-structure-of-an-effective-prompt">CORE STRUCTURE OF AN EFFECTIVE PROMPT</a>
+<a class="toc-link" href="#weak-vs-strong-examples">WEAK vs STRONG EXAMPLES</a>
+<a class="toc-link" href="#key-pointers">KEY POINTERS</a>
+</div>
+</nav>
+<main id="main">
+  <h1>HackerRank Cheat Sheet</h1>
+  <div class="ctrl">
+    <button class="cbtn" onclick="collapseAll()">Collapse All</button>
+    <button class="cbtn" onclick="expandAll()">Expand All</button>
+  </div>
+  <div class="section" id="variables-data-types">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">VARIABLES &amp; DATA TYPES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>name = &quot;Stacey&quot;       # str  — text, always in quotes
+age = 42              # int  — whole number
+score = 9.5           # float — decimal
+is_ready = True       # bool — True or False
+
+print(type(age))      # &lt;class &#x27;int&#x27;&gt;</code></pre></div></div></div>
+<div class="section" id="if-elif-else">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">IF / ELIF / ELSE</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('if-elif-else',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>score = 75
+
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 80:
+    print(&quot;B&quot;)
+elif score &gt;= 70:
+    print(&quot;C&quot;)
+else:
+    print(&quot;F&quot;)
+
+# Python checks top to bottom and stops at the first match.
+# Colon : is required. Indent (4 spaces) is required.</code></pre></div></div><div class="practice-panel hidden" id="pp-if-elif-else"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('if-elif-else')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('if-elif-else')">▶ Run</button><button class="prac-btn" onclick="showHint('if-elif-else')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="for-loops">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">FOR LOOPS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('for-loops',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>for i in range(5):        # 0, 1, 2, 3, 4  (starts at 0)
+    print(i)
+
+for i in range(1, 6):     # 1, 2, 3, 4, 5  (up to but NOT including 6)
+    print(i)
+
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:      # loop over a list
+    print(fruit)</code></pre></div></div><div class="practice-panel hidden" id="pp-for-loops"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('for-loops')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('for-loops')">▶ Run</button><button class="prac-btn" onclick="showHint('for-loops')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="functions">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">FUNCTIONS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('functions',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>def greet(name):
+    print(&quot;Hello, &quot; + name)
+
+greet(&quot;Stacey&quot;)           # Hello, Stacey
+
+def add(a, b):
+    return a + b          # return gives a value back
+
+result = add(3, 5)
+print(result)             # 8
+
+# print = just displays. return = gives value back to use elsewhere.</code></pre></div></div><div class="practice-panel hidden" id="pp-functions"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('functions')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('functions')">▶ Run</button><button class="prac-btn" onclick="showHint('functions')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="lists">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">LISTS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('lists',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>numbers = [3, 7, 1, 9, 4]
+
+print(numbers[0])         # 3  — first item (index starts at 0)
+print(numbers[-1])        # 4  — last item
+
+numbers.append(10)        # add to end
+numbers.remove(1)         # remove a value
+
+print(len(numbers))       # number of items
+print(sum(numbers))       # add them all up
+print(min(numbers))       # smallest
+print(max(numbers))       # largest
+
+# Slicing
+s = &quot;hello world&quot;
+print(s[0:5])             # hello
+print(s[6:])              # world</code></pre></div></div><div class="practice-panel hidden" id="pp-lists"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('lists')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('lists')">▶ Run</button><button class="prac-btn" onclick="showHint('lists')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="dictionaries">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">DICTIONARIES</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('dictionaries',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>person = {
+    &quot;name&quot;: &quot;Stacey&quot;,
+    &quot;age&quot;: 42
+}
+
+print(person[&quot;name&quot;])     # Stacey
+person[&quot;city&quot;] = &quot;Denver&quot; # add new key
+person[&quot;age&quot;] = 43        # update existing key
+
+if &quot;name&quot; in person:      # check if key exists
+    print(&quot;found it&quot;)
+
+for key, value in person.items():   # loop over all pairs
+    print(key, &quot;:&quot;, value)
+
+# Counting pattern — used constantly on HackerRank
+letters = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;a&quot;, &quot;b&quot;]
+counts = {}
+for letter in letters:
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)             # {&#x27;a&#x27;: 3, &#x27;b&#x27;: 2, &#x27;c&#x27;: 1}
+
+# counts.get(key, 0) = get current value, or 0 if not there yet</code></pre></div></div><div class="practice-panel hidden" id="pp-dictionaries"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('dictionaries')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('dictionaries')">▶ Run</button><button class="prac-btn" onclick="showHint('dictionaries')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="strings">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">STRINGS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('strings',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>s = &quot;hello world&quot;
+
+print(len(s))             # 11
+print(s.upper())          # HELLO WORLD
+print(s.lower())          # hello world
+print(s[0])               # h
+print(s[-1])              # d
+
+words = s.split()         # [&#x27;hello&#x27;, &#x27;world&#x27;]
+print(&quot;ell&quot; in s)         # True
+print(s.startswith(&quot;he&quot;)) # True
+print(s.endswith(&quot;lo&quot;))   # False
+
+
+# CASE &amp; FORMATTING
+s = &quot;hello world&quot;
+s.capitalize()            # &quot;Hello world&quot;  — first letter only
+s.title()                 # &quot;Hello World&quot;  — first letter of each word
+s.strip()                 # removes whitespace from both ends
+s.lstrip()                # removes whitespace from left only
+s.rstrip()                # removes whitespace from right only
+
+
+# SEARCHING
+s.find(&quot;world&quot;)           # 6   — index of first match, -1 if not found
+s.index(&quot;world&quot;)          # 6   — same but raises error if not found
+s.count(&quot;l&quot;)              # 3   — how many times substring appears
+
+
+# REPLACING &amp; JOINING
+s.replace(&quot;world&quot;, &quot;there&quot;)    # &quot;hello there&quot;
+s.split(&quot; &quot;)                   # [&quot;hello&quot;, &quot;world&quot;]
+&quot; &quot;.join([&quot;hello&quot;, &quot;world&quot;])   # &quot;hello world&quot;  — opposite of split
+
+# str() — convert int to string so it can be joined
+&quot;Level &quot; + str(5)              # &quot;Level 5&quot;
+
+
+# CHECKING CONTENT TYPE
+&quot;abc&quot;.isalpha()           # True  — only letters
+&quot;123&quot;.isdigit()           # True  — only digits
+&quot;abc123&quot;.isalnum()        # True  — letters and/or digits, no spaces/symbols
+&quot;   &quot;.isspace()           # True  — only whitespace
+&quot;hello&quot;.islower()         # True
+&quot;HELLO&quot;.isupper()         # True
+
+
+# SLICING
+s = &quot;hello&quot;
+s[1:4]                    # &quot;ell&quot;   — from index 1 up to (not including) 4
+s[::2]                    # &quot;hlo&quot;   — every other character
+s[::-1]                   # &quot;olleh&quot; — reverses the string
+
+
+# IMPORTANT: strings are immutable — methods return a NEW string, never modify original
+s = &quot;hello&quot;
+s.upper()                 # returns &quot;HELLO&quot; but s is still &quot;hello&quot;
+s = s.upper()             # reassign to keep the result
+
+
+# list() ON A STRING — splits into individual characters
+s = &quot;stacey&quot;
+list(s)                   # [&#x27;s&#x27;,&#x27;t&#x27;,&#x27;a&#x27;,&#x27;c&#x27;,&#x27;e&#x27;,&#x27;y&#x27;]  — spaces included too
+chars = list(s)
+chars[0] = &quot;S&quot;            # can&#x27;t do this directly on a string (immutable)
+result = &quot;&quot;.join(chars)   # &quot;Stacey&quot;  — join stitches list back into string</code></pre></div></div><div class="practice-panel hidden" id="pp-strings"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('strings')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('strings')">▶ Run</button><button class="prac-btn" onclick="showHint('strings')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="tuples">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">TUPLES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># A tuple is like a list but immutable — can&#x27;t be changed after creation.
+t = (&quot;a&quot;, &quot;x&quot;)
+t[0]                      # &quot;a&quot;
+t[1]                      # &quot;x&quot;
+
+# zip() produces tuples automatically
+list(zip(&quot;abc&quot;, &quot;xyz&quot;))   # [(&#x27;a&#x27;,&#x27;x&#x27;), (&#x27;b&#x27;,&#x27;y&#x27;), (&#x27;c&#x27;,&#x27;z&#x27;)]
+
+# zip() pairs up characters by position, stops at the shorter string
+list(zip(&quot;ab&quot;, &quot;wxyz&quot;))   # [(&#x27;a&#x27;,&#x27;w&#x27;), (&#x27;b&#x27;,&#x27;x&#x27;)]  — &#x27;y&#x27; and &#x27;z&#x27; dropped
+
+# Single-item tuple needs a trailing comma
+t = (42,)                 # tuple
+t = (42)                  # NOT a tuple — just the number 42</code></pre></div></div></div>
+<div class="section" id="while-true-break-pattern">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">WHILE TRUE + BREAK PATTERN</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Use when the exit condition depends on something calculated inside the loop.
+
+# Example: count overlapping substring occurrences
+def count_substring(string, sub_string):
+    count = 0
+    start = 0
+    while True:
+        position = string.find(sub_string, start)
+        if position == -1:     # not found — exit the loop
+            break
+        count += 1
+        start = position + 1   # move by 1 (not len) to catch overlaps
+    return count
+
+# string.find(sub, start) — searches from start position, returns -1 if not found
+# moving start by 1 (not len) is what catches overlapping matches</code></pre></div></div></div>
+<div class="section" id="pattern-sliding-window-check-every-chunk-of-fixed-size">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">PATTERN: SLIDING WINDOW — check every chunk of fixed size</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># string[i : i+n]  grabs n characters starting at index i
+# Loop i across the string to check every possible chunk
+
+string = &quot;ABCDCDC&quot;
+sub = &quot;CDC&quot;
+
+for i in range(len(string)):
+    if string[i:i+len(sub)] == sub:   # grab chunk same size as sub, compare
+        print(i)                       # 2, 4
+
+# number of chars grabbed = stop - start = (i + len(sub)) - i = len(sub)
+# always the same width — just slides one step right each iteration</code></pre></div></div></div>
+<div class="section" id="return-len-partial-marks-strategy">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">RETURN LEN — PARTIAL MARKS STRATEGY</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># return len(array) counts all items and returns the total.
+# It earns partial marks when the answer IS the full count.
+# It fails when filtering is required (e.g., count only positives).
+
+def count_positive(numbers):
+    # return len(numbers)                         # wrong — counts everything
+    return len([n for n in numbers if n &gt; 0])   # correct — filters first</code></pre></div></div></div>
+<div class="section" id="brute-force-get-partial-marks-first">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">BRUTE FORCE — GET PARTIAL MARKS FIRST</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Brute force = solve the obvious way without worrying about speed.
+# Always passes small test cases → earns partial marks.
+# Strategy: get brute force working, submit, then optimize.
+
+# Example: find two numbers that add up to target (brute force O(n²))
+def find_pair(array, target):
+    for i in range(len(array)):
+        for j in range(i + 1, len(array)):
+            if array[i] + array[j] == target:
+                return True
+    return False</code></pre></div></div></div>
+<div class="section" id="type-hints-reading-function-signatures">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">TYPE HINTS — READING FUNCTION SIGNATURES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Type hints label what goes in and what comes out. Python doesn&#x27;t enforce them.
+
+def check_spam(message: str, spam_words: list[str]) -&gt; str:
+    pass
+# message: str         → input must be a string
+# spam_words: list[str]→ input must be a list of strings
+# -&gt; str               → this function will return a string</code></pre></div></div></div>
+<div class="section" id="comparison-operators">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">COMPARISON OPERATORS</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>5 != 3      # True  — not equal to
+5 == 5      # True  — equal to
+5 &gt; 3       # True  — greater than
+5 &lt; 3       # False — less than
+5 &gt;= 5      # True  — greater than or equal to
+5 &lt;= 4      # False — less than or equal to</code></pre></div></div></div>
+<div class="section" id="strings-single-vs-double-quotes">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#89b4fa">Python Basics</span><span class="sec-title">STRINGS — SINGLE vs DOUBLE QUOTES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>&quot;spam&quot;          # valid
+&#x27;spam&#x27;          # also valid — identical result
+
+&quot;it&#x27;s a trap&quot;   # use double quotes when string contains apostrophe
+&#x27;say &quot;hello&quot;&#x27;   # use single quotes when string contains double quotes</code></pre></div></div></div>
+<div class="section" id="odd-even-check">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">ODD / EVEN CHECK</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># % 2 is the ONLY modulo you need for odd/even. Never use % 0 — crashes.
+
+n = 7
+if n % 2 == 0:
+    print(&quot;even&quot;)
+else:
+    print(&quot;odd&quot;)
+
+# 4 % 2 == 0  → even
+# 7 % 2 == 1  → odd</code></pre></div></div></div>
+<div class="section" id="range-check-is-number-between-two-values">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">RANGE CHECK — IS NUMBER BETWEEN TWO VALUES?</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>n = 5
+
+if 1 &lt;= n &lt;= 10:    # inclusive (includes 1 and 10)
+    print(&quot;in range&quot;)
+
+if 1 &lt; n &lt; 10:      # exclusive (excludes 1 and 10)
+    print(&quot;in range&quot;)
+
+# also valid, just more verbose:
+if n &gt;= 1 and n &lt;= 10:
+    print(&quot;in range&quot;)</code></pre></div></div></div>
+<div class="section" id="division-operators">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">DIVISION OPERATORS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('division-operators',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>7 / 2     # = 3.5   — true division, always returns a float
+7 // 2    # = 3     — floor division, drops remainder, returns int
+7 % 2     # = 1     — modulo, returns the remainder only
+
+# Analogy: dividing 7 cookies among 2 people
+#   /  → 3.5 cookies each (exact)
+#   // → 3 cookies each (whole only)
+#   %  → 1 cookie left over
+
+10 / 3    # = 3.3333...
+10 // 3   # = 3
+10 % 3    # = 1
+
+# When to use:
+#   /   exact value needed (averages, prices)
+#   //  whole number only (splitting into groups, indexes)
+#   %   check divisibility, odd/even, remainder logic
+#   NEVER use % 0 — always crashes</code></pre></div></div><div class="practice-panel hidden" id="pp-division-operators"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('division-operators')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('division-operators')">▶ Run</button><button class="prac-btn" onclick="showHint('division-operators')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="if-return-syntax">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">IF / RETURN SYNTAX</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Colon : is required after every condition.
+# return line must be indented (4 spaces).
+# return exits the function immediately — nothing after it runs.
+
+# if condition:
+#     return value
+
+# if condition:
+#     return value
+# else:
+#     return other_value
+
+# if condition:
+#     return value
+# elif other_condition:
+#     return other_value
+# else:
+#     return fallback
+
+# Real examples:
+# if x &gt; 10:
+#     return True
+
+# if not s:           # guard clause — handle empty input before anything else
+#     return s        # empty string &quot;&quot; is falsy in Python, so &quot;not s&quot; = &quot;if empty&quot;</code></pre></div></div></div>
+<div class="section" id="pattern-string-compression-run-length-encoding">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">PATTERN: STRING COMPRESSION (run-length encoding)</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Count consecutive repeated characters and compress them.
+# &quot;aabcccdddd&quot; → &quot;a2bc3d4&quot;
+# &quot;abc&quot;        → &quot;abc&quot;  (no shorter, return original)
+
+def compress_string(s):
+    if not s:                           # guard clause — return empty string safely
+        return s
+
+    compressed = &quot;&quot;
+    count = 1
+
+    for i in range(1, len(s)):
+        if s[i] == s[i - 1]:           # same as previous — keep counting
+            count += 1
+        else:
+            compressed += s[i - 1]     # write the letter
+            if count &gt; 1:
+                compressed += str(count)  # only add number if more than 1
+            count = 1                   # reset for next letter
+
+    # write the last group — loop ends before it&#x27;s written
+    compressed += s[-1]
+    if count &gt; 1:
+        compressed += str(count)
+
+    if len(compressed) &lt; len(s):       # only return compressed if shorter
+        return compressed
+    return s
+
+print(compress_string(&quot;aabcccdddd&quot;))   # a2bc3d4
+print(compress_string(&quot;abc&quot;))          # abc
+print(compress_string(&quot;aaaa&quot;))         # a4
+
+# Key concepts used:
+#   s[i - 1]     — previous character (why loop starts at 1, not 0)
+#   str(count)   — convert number to string so it can join the text
+#   s[-1]        — last character in the string
+#   if not s     — guard clause catches empty string before crash</code></pre></div></div></div>
+<div class="section" id="pattern-array-manipulation">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">PATTERN: ARRAY MANIPULATION</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>def sum_evens(numbers):
+    total = 0
+    for num in numbers:
+        if num % 2 == 0:    # % gives remainder — 0 means even
+            total = total + num
+    return total
+
+print(sum_evens([1, 2, 3, 4, 5, 6]))   # 12</code></pre></div></div></div>
+<div class="section" id="pattern-hashmap-find-first-duplicate">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">PATTERN: HASHMAP — FIND FIRST DUPLICATE</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('pattern-hashmap-find-first-duplicate',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>def first_duplicate(numbers):
+    seen = {}
+    for num in numbers:
+        if num in seen:
+            return num        # seen before = duplicate
+        seen[num] = True      # mark as visited
+    return -1
+
+print(first_duplicate([2, 3, 5, 3, 7, 2]))   # 3</code></pre></div></div><div class="practice-panel hidden" id="pp-pattern-hashmap-find-first-duplicate"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('pattern-hashmap-find-first-duplicate')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('pattern-hashmap-find-first-duplicate')">▶ Run</button><button class="prac-btn" onclick="showHint('pattern-hashmap-find-first-duplicate')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="pattern-hashmap-find-most-frequent">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">PATTERN: HASHMAP — FIND MOST FREQUENT</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('pattern-hashmap-find-most-frequent',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>def most_frequent(items):
+    counts = {}
+    for item in items:
+        counts[item] = counts.get(item, 0) + 1
+
+    best = None
+    best_count = 0
+    for item, count in counts.items():
+        if count &gt; best_count:
+            best = item
+            best_count = count
+    return best
+
+print(most_frequent([&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;a&quot;, &quot;b&quot;]))   # a</code></pre></div></div><div class="practice-panel hidden" id="pp-pattern-hashmap-find-most-frequent"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('pattern-hashmap-find-most-frequent')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('pattern-hashmap-find-most-frequent')">▶ Run</button><button class="prac-btn" onclick="showHint('pattern-hashmap-find-most-frequent')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="sorting">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">SORTING</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('sorting',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Built-in sort — use this almost always
+numbers = [3, 7, 1, 9, 4]
+numbers.sort()                # modifies the list in place
+print(numbers)                # [1, 3, 4, 7, 9]
+
+numbers.sort(reverse=True)    # descending
+print(numbers)                # [9, 7, 4, 3, 1]
+
+# sorted() — returns a NEW list, original unchanged
+original = [3, 7, 1, 9, 4]
+new_list = sorted(original)
+print(original)               # [3, 7, 1, 9, 4]  — unchanged
+print(new_list)               # [1, 3, 4, 7, 9]
+
+# Sort strings alphabetically
+words = [&quot;banana&quot;, &quot;apple&quot;, &quot;cherry&quot;]
+words.sort()
+print(words)                  # [&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;]
+
+
+# CUSTOM SORT — sort by a specific property using key=
+# key= tells Python: &quot;use this value to decide the order&quot;
+
+# Sort by string length
+words = [&quot;banana&quot;, &quot;fig&quot;, &quot;apple&quot;, &quot;kiwi&quot;]
+words.sort(key=len)
+print(words)                  # [&#x27;fig&#x27;, &#x27;kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]
+
+# Sort a list of tuples by the second value
+pairs = [(&quot;alice&quot;, 3), (&quot;bob&quot;, 1), (&quot;carol&quot;, 2)]
+pairs.sort(key=lambda x: x[1])
+print(pairs)                  # [(&#x27;bob&#x27;, 1), (&#x27;carol&#x27;, 2), (&#x27;alice&#x27;, 3)]
+
+# lambda x: x[1] means &quot;for each item x, sort by x[1]&quot;
+# Think of lambda as a tiny one-line function with no name
+
+# Sort list of dicts by a field
+people = [{&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30}, {&quot;name&quot;: &quot;Bob&quot;, &quot;age&quot;: 25}]
+people.sort(key=lambda p: p[&quot;age&quot;])
+print(people)                 # Bob first (age 25), then Alice (age 30)
+
+
+# PATTERN: Sort then solve — many problems get easier once sorted
+# Example: find the two smallest numbers
+numbers = [8, 3, 1, 5, 2]
+numbers.sort()
+print(numbers[0], numbers[1])  # 1 2  — first two after sorting are smallest</code></pre></div></div><div class="practice-panel hidden" id="pp-sorting"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('sorting')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('sorting')">▶ Run</button><button class="prac-btn" onclick="showHint('sorting')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="greedy-algorithms">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">GREEDY ALGORITHMS</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Greedy = make the locally best choice at each step.
+# Works when a short-sighted best choice leads to the global best answer.
+
+# Example: can_make_change
+# You&#x27;re a cashier. Customers pay $5, $10, or $20. Item costs $5.
+# Return True if you can always make exact change, False if not.
+
+def can_make_change(customers):
+    fives = 0
+    tens = 0
+    for customer in customers:
+        if customer == 5:
+            fives = fives + 1
+        elif customer == 10:
+            if fives &gt; 0:
+                fives = fives - 1
+                tens = tens + 1
+            else:
+                return False
+        elif customer == 20:
+            if tens &gt; 0 and fives &gt; 0:    # prefer ten+five over three fives
+                tens = tens - 1
+                fives = fives - 1
+            elif fives &gt;= 3:
+                fives = fives - 3
+            else:
+                return False
+    return True
+
+print(can_make_change([5, 5, 5, 10, 20]))   # True
+print(can_make_change([5, 5, 10, 10, 20]))  # False
+
+# Key greedy insight: always use a $10 bill for $20 change if you have one.
+# Fives are more flexible — save them as long as possible.</code></pre></div></div></div>
+<div class="section" id="heaps-priority-queues">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">HEAPS / PRIORITY QUEUES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># A heap is like an ER waiting room — the most urgent item always comes out first.
+# Python&#x27;s heapq is a MIN-heap: smallest value always comes out first.
+
+import heapq
+
+heap = []
+heapq.heappush(heap, 8)
+heapq.heappush(heap, 3)
+heapq.heappush(heap, 1)
+heapq.heappush(heap, 5)
+
+print(heap[0])               # 1 — peek at smallest without removing
+print(heapq.heappop(heap))   # 1 — removes and returns smallest
+print(heapq.heappop(heap))   # 3
+print(heapq.heappop(heap))   # 5
+print(heapq.heappop(heap))   # 8
+
+# PATTERN: K smallest numbers
+numbers = [8, 3, 1, 9, 4, 7, 2]
+heap = []
+for number in numbers:
+    heapq.heappush(heap, number)
+print(heapq.heappop(heap))   # 1
+print(heapq.heappop(heap))   # 2
+print(heapq.heappop(heap))   # 3
+
+# PATTERN: K largest numbers — negate going in, negate coming out
+heap = []
+for number in numbers:
+    heapq.heappush(heap, -number)
+print(-heapq.heappop(heap))  # 9
+print(-heapq.heappop(heap))  # 8
+print(-heapq.heappop(heap))  # 7
+
+# SHORTCUT: heapq.nsmallest / nlargest (use when you just need the answer)
+print(heapq.nsmallest(3, numbers))   # [1, 2, 3]
+print(heapq.nlargest(3, numbers))    # [9, 8, 7]
+
+# Use push/pop when you&#x27;re adding items one at a time (streaming data).
+# Use nsmallest/nlargest when you have the full list already.</code></pre></div></div></div>
+<div class="section" id="big-o-complexity-reasoning">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#fab387">Patterns & Algorithms</span><span class="sec-title">BIG O — COMPLEXITY REASONING</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('big-o-complexity-reasoning',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code># Big O describes how your code slows down as input grows.
+# You don&#x27;t calculate it precisely — you recognize the pattern.
+
+# O(1)      — Constant    — same speed always
+x = [1, 2, 3]
+print(x[0])           # index lookup = O(1)
+d = {&quot;a&quot;: 1}
+print(d[&quot;a&quot;])         # dict lookup = O(1)
+
+# O(n)      — Linear     — one pass through the data
+numbers = [3, 7, 1, 9, 4]
+total = 0
+for num in numbers:   # runs n times = O(n)
+    total += num
+
+# O(n log n) — Log-linear — sorting
+numbers.sort()        # O(n log n) — faster than O(n²), slower than O(n)
+
+# O(n²)     — Quadratic  — loop inside a loop
+for i in numbers:
+    for j in numbers:  # n × n = O(n²)
+        pass
+
+# QUICK MENTAL TEST:
+# - One loop             = O(n)
+# - Loop inside loop     = O(n²)
+# - Dict lookup in loop  = still O(n)  — the loop is O(n), dict step is O(1)
+# - .sort() in a loop    = O(n² log n) — red flag, avoid this
+
+# WHY DICTS BEAT LISTS INSIDE LOOPS:
+# Searching a list: O(n) — has to check every item
+# Searching a dict: O(1) — instant lookup by key
+#
+# O(n) loop + O(n) list search = O(n²)  ← slow
+# O(n) loop + O(1) dict search = O(n)   ← fast  ← prefer this
+
+# COMPLEXITY ORDER (fast → slow):
+# O(1) → O(log n) → O(n) → O(n log n) → O(n²)</code></pre></div></div><div class="practice-panel hidden" id="pp-big-o-complexity-reasoning"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('big-o-complexity-reasoning')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('big-o-complexity-reasoning')">▶ Run</button><button class="prac-btn" onclick="showHint('big-o-complexity-reasoning')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="select-where-order-by">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">SELECT / WHERE / ORDER BY</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('select-where-order-by',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>SELECT name, salary
+FROM employees
+WHERE salary &gt; 50000
+ORDER BY salary DESC;
+
+ORDER BY variations:
+  ORDER BY salary ASC          -- smallest first (default)
+  ORDER BY salary DESC         -- largest first
+  ORDER BY department, salary DESC  -- sort by two columns
+  ORDER BY 2 DESC              -- 2 = second column in SELECT (shorthand)
+
+MULTI-LEVEL SORT — chain with commas, left to right, first match wins:
+
+SELECT name FROM students WHERE marks &gt; 75
+ORDER BY RIGHT(name, 3), id ASC;
+
+→ sorts by last 3 letters of name first
+→ if two names end the same (Bobby, Robby), lower id comes first
+
+You can use any expression in ORDER BY — not just column names:
+  ORDER BY RIGHT(name, 3)         -- sort by last 3 chars
+  ORDER BY LEFT(name, 3)          -- sort by first 3 chars
+  ORDER BY CHAR_LENGTH(name)      -- sort by name length</code></pre></div></div><div class="practice-panel hidden" id="pp-select-where-order-by"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('select-where-order-by')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('select-where-order-by')">▶ Run</button><button class="prac-btn" onclick="showHint('select-where-order-by')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="group-by-aggregates-as">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">GROUP BY + AGGREGATES + AS</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>SELECT department, COUNT(*) AS headcount, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department;
+
+AS = alias — gives a column a readable name in results
+Aggregate functions: COUNT(*), SUM(col), AVG(col), MAX(col), MIN(col)
+
+ROUNDING AGGREGATE RESULTS:
+
+SELECT country.continent, FLOOR(AVG(city.population))
+FROM city
+JOIN country ON city.countrycode = country.code
+GROUP BY country.continent;
+
+FLOOR(n)  — always round DOWN  (4.9 → 4,  4.1 → 4)
+CEIL(n)   — always round UP    (4.1 → 5,  4.9 → 5)
+ROUND(n)  — round to nearest   (4.4 → 4,  4.5 → 5)
+
+&quot;Rounded down to the nearest integer&quot; = FLOOR() every time.</code></pre></div></div></div>
+<div class="section" id="sql-execution-order-important-this-explains-where-vs-having">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">SQL EXECUTION ORDER (important — this explains WHERE vs HAVING)</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>1. FROM        — get the table
+2. WHERE       — filter individual rows (before grouping)
+3. GROUP BY    — bundle rows into groups
+4. HAVING      — filter groups (after grouping — COUNT exists here)
+5. SELECT      — pick columns
+6. ORDER BY    — sort
+
+WHERE salary &gt; 40000   -- filters rows before grouping ✓
+HAVING COUNT(*) &gt; 3    -- filters groups after grouping ✓
+WHERE COUNT(*) &gt; 3     -- ✗ won&#x27;t work — COUNT doesn&#x27;t exist at WHERE stage</code></pre></div></div></div>
+<div class="section" id="joins">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">JOINS</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('joins',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>INNER JOIN — only rows that match in BOTH tables
+
+SELECT employees.name, departments.dept_name
+FROM employees
+INNER JOIN departments ON employees.dept_id = departments.id;
+→ drops any employee with no matching department
+
+LEFT JOIN — all rows from left table, NULL if no match on right
+
+SELECT employees.name, departments.dept_name
+FROM employees
+LEFT JOIN departments ON employees.dept_id = departments.id;
+→ keeps all employees, dept_name is NULL if no match
+
+OUTER JOIN variants:
+  LEFT (OUTER) JOIN  — keep all from left
+  RIGHT (OUTER) JOIN — keep all from right
+  FULL (OUTER) JOIN  — keep all from both, NULL where no match
+  (OUTER keyword is optional — LEFT JOIN = LEFT OUTER JOIN)
+
+RANGE JOIN — when there is no shared ID, join on a value range:
+
+SELECT students.name, grades.grade, students.marks
+FROM students
+JOIN grades ON students.marks BETWEEN grades.min_mark AND grades.max_mark;
+
+Use BETWEEN when one table defines bands/tiers and the other has a value
+that falls somewhere inside one of those bands.
+Each row matches exactly one band — no ID column needed.</code></pre></div></div><div class="practice-panel hidden" id="pp-joins"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('joins')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('joins')">▶ Run</button><button class="prac-btn" onclick="showHint('joins')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="having">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">HAVING</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>SELECT departments.dept_name, COUNT(*) AS num_of_employees
+FROM employees
+INNER JOIN departments ON employees.dept_id = departments.id
+GROUP BY departments.dept_name
+HAVING COUNT(*) &gt; 1
+ORDER BY COUNT(*) DESC;
+
+→ returns only departments with more than 1 employee, largest first</code></pre></div></div></div>
+<div class="section" id="subqueries">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">SUBQUERIES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>A query inside a query — solve a smaller question first, use the answer.
+
+SELECT name, salary
+FROM employees
+WHERE salary &gt; (SELECT AVG(salary) FROM employees);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               inner query runs first, returns one number (e.g. 72000)
+               outer query then uses: WHERE salary &gt; 72000</code></pre></div></div></div>
+<div class="section" id="case-when-conditional-values-in-sql">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">CASE WHEN — CONDITIONAL VALUES IN SQL</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>CASE WHEN lets you return different values based on a condition.
+Use it anywhere you&#x27;d use a column — SELECT, ORDER BY, WHERE.
+
+IN SELECT — conditional column output:
+
+SELECT
+    CASE WHEN grade &lt; 8 THEN NULL ELSE name END AS name,
+    grade,
+    marks
+FROM students;
+→ shows NULL instead of the name when grade &lt; 8
+
+IN ORDER BY — conditional sort logic:
+
+ORDER BY
+    grade DESC,
+    CASE WHEN grade &gt;= 8 THEN name  END ASC,   -- grade 8-10: sort by name
+    CASE WHEN grade &lt; 8  THEN marks END ASC;   -- grade 1-7:  sort by marks
+
+When a CASE in ORDER BY returns NULL (condition didn&#x27;t match),
+MySQL skips it and falls through to the next sort level.
+This lets you apply different sort rules to different groups of rows.
+
+CASE WHEN syntax:
+  CASE WHEN condition THEN result
+       WHEN condition THEN result
+       ELSE fallback
+  END</code></pre></div></div></div>
+<div class="section" id="distinct-filter-unique-values">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">DISTINCT — FILTER UNIQUE VALUES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>DISTINCT removes duplicate rows from results.
+
+SELECT DISTINCT city FROM station;          -- each city appears once
+SELECT DISTINCT id FROM employees;          -- each id appears once
+
+Combined with WHERE:
+SELECT DISTINCT id FROM employees WHERE id % 2 = 0;
+
+% is modulo — gives the remainder after division.
+Even numbers always have remainder 0 when divided by 2.
+Odd numbers always have remainder 1.
+
+  id % 2 = 0   → even
+  id % 2 = 1   → odd (or: id % 2 != 0)</code></pre></div></div></div>
+<div class="section" id="string-extraction-right-left-substring">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">STRING EXTRACTION — RIGHT / LEFT / SUBSTRING</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>Pull a piece of a string by position.
+
+RIGHT(col, n)            -- last n characters
+LEFT(col, n)             -- first n characters
+SUBSTRING(col, start, n) -- n characters starting at position start (1-indexed)
+
+Examples on &quot;Stacey&quot;:
+  RIGHT(&quot;Stacey&quot;, 3)        →  cey
+  LEFT(&quot;Stacey&quot;, 3)         →  Sta
+  SUBSTRING(&quot;Stacey&quot;, 2, 3) →  tac   (start at position 2, take 3)
+
+Note: SUBSTRING positions start at 1, not 0.
+
+Common use — sort by part of a string:
+  ORDER BY RIGHT(name, 3)       -- sort by last 3 chars
+  ORDER BY LEFT(name, 1)        -- sort by first initial
+  ORDER BY CHAR_LENGTH(name)    -- sort by length</code></pre></div></div></div>
+<div class="section" id="string-pattern-matching-like-and-regexp">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">STRING PATTERN MATCHING — LIKE AND REGEXP</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>LIKE — simple prefix/suffix matching
+
+SELECT city FROM station WHERE city LIKE &#x27;A%&#x27;;     -- starts with A
+SELECT city FROM station WHERE city LIKE &#x27;%ville&#x27;;  -- ends with ville
+SELECT city FROM station WHERE city LIKE &#x27;%oak%&#x27;;   -- contains oak
+
+%  = any number of characters (zero or more)
+_  = exactly one character
+
+---
+
+REGEXP — match a type or set of characters (MySQL)
+
+SELECT city FROM station WHERE city REGEXP &#x27;^[aeiouAEIOU]&#x27;;
+→ starts with any vowel
+
+SELECT city FROM station WHERE city REGEXP &#x27;[aeiouAEIOU]$&#x27;;
+→ ends with any vowel
+
+SELECT DISTINCT city FROM station
+WHERE city REGEXP &#x27;^[aeiouAEIOU].*[aeiouAEIOU]$&#x27;;
+→ starts AND ends with a vowel  (common HackerRank combo)
+
+SELECT city FROM station WHERE city REGEXP &#x27;^[^aeiouAEIOU]&#x27;;
+→ does NOT start with a vowel  ([^...] = NOT any of these)
+
+REGEXP symbols:
+  ^        start of string
+  $        end of string
+  [aeiou]  any one character from this set
+  [^aeiou] any one character NOT in this set
+  .        any single character
+  .*       any characters in between (zero or more)
+
+RULE: Use LIKE for known prefixes/suffixes.
+      Use REGEXP when matching a type of character (vowel, digit, etc.)
+
+MS SQL equivalent: LIKE with wildcards works the same.
+                   MS SQL does not have REGEXP — use PATINDEX() instead.</code></pre></div></div></div>
+<div class="section" id="union-stack-two-query-results-into-one-list">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">UNION — STACK TWO QUERY RESULTS INTO ONE LIST</span><span class="arrow">&#9660;</span></div>
+<div class="prac-bar"><button class="prac-btn" onclick="openPractice('union-stack-two-query-results-into-one-list',this)">&#9654; Practice</button></div><div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>UNION combines rows from two queries top-to-bottom.
+Think: two spreadsheets stacked, not side-by-side.
+
+UNION vs JOIN:
+  JOIN  = columns side by side  (wider table)
+  UNION = rows top to bottom    (taller table)
+
+SELECT city, CHAR_LENGTH(city) FROM station WHERE state = &#x27;TX&#x27;
+UNION
+SELECT city, CHAR_LENGTH(city) FROM station WHERE state = &#x27;CA&#x27;;
+
+Rules:
+  1. Both queries must return the same number of columns
+  2. Column types must be compatible (text with text, number with number)
+  3. UNION removes duplicates automatically
+     UNION ALL keeps everything including duplicates
+
+UNION — deduplicates:
+  Austin | 6          Austin | 6
+  Austin | 6    →     Phoenix| 7
+  Phoenix| 7
+
+UNION ALL — keeps all rows even if identical
+
+When to use UNION:
+  - Same question asked against two different tables
+  - You need two separate passes (e.g., shortest AND longest city)
+  - Results can&#x27;t be combined in a single WHERE clause
+
+MySQL gotcha: wrap each query in () when using LIMIT with UNION
+
+(SELECT city FROM station ORDER BY CHAR_LENGTH(city) ASC  LIMIT 1)
+UNION
+(SELECT city FROM station ORDER BY CHAR_LENGTH(city) DESC LIMIT 1);
+
+Without (), MySQL ignores ORDER BY and LIMIT on the individual queries.</code></pre></div></div><div class="practice-panel hidden" id="pp-union-stack-two-query-results-into-one-list"><div class="prob-header"><span class="prob-num"></span><div><button class="prac-btn" onclick="nextProblem('union-stack-two-query-results-into-one-list')">Next →</button></div></div><div class="prob-q"></div><div class="code-wrap"><textarea class="code-area" spellcheck="false"></textarea></div><div class="mc-wrap" style="display:none"><div class="mc-options"></div></div><div class="prac-actions"><button class="prac-btn run" onclick="runCode('union-stack-two-query-results-into-one-list')">▶ Run</button><button class="prac-btn" onclick="showHint('union-stack-two-query-results-into-one-list')">Hint</button></div><div class="prac-output"></div><div class="prac-hint"></div></div></div>
+<div class="section" id="pattern-top-n-reorder-subquery-required">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">PATTERN: TOP N + REORDER (subquery required)</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>Problem: &quot;Show the top 5 most recent events in ascending order&quot;
+Trick: &quot;most recent&quot; and &quot;ascending&quot; pull opposite directions —
+       you must find the 5 newest first, THEN flip the display order.
+       A single ORDER BY can&#x27;t do both — wrap in a subquery.
+
+SELECT *
+FROM (
+    SELECT TOP 5 e.title, e.datetime, o.name, o.email_address
+    FROM events e
+    JOIN owners o ON e.email_address = o.email_address
+    ORDER BY e.datetime DESC     -- DESC finds the 5 newest
+) AS recent_events
+ORDER BY datetime ASC;           -- ASC displays oldest-first among those 5
+
+Two passes:
+  Inner query: &quot;Give me the 5 newest events&quot;   → sorted newest-first
+  Outer query: &quot;Now display those 5 oldest-first&quot;
+
+AS recent_events is required — ALL SQL dialects require an alias on a subquery in FROM.
+
+Reference:
+  TOP 5     = MS SQL syntax (MySQL/PostgreSQL use LIMIT 5)
+  e. / o.   = aliases — shortcuts so SQL knows which table a column comes from
+  JOIN...ON = links two tables by a shared column (here: email_address)</code></pre></div></div></div>
+<div class="section" id="database-types-when-to-use-what">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f38ba8">MS SQL</span><span class="sec-title">DATABASE TYPES — WHEN TO USE WHAT</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>Use case clues in the question → best database type
+
+RELATIONAL (SQL) — PostgreSQL, MySQL, MS SQL Server
+  Use when: structured data, complex relationships, ACID transactions
+  Example: payroll system, order management, banking records
+  Query style: JOIN across tables, GROUP BY, aggregates
+
+COLUMNAR / WIDE-COLUMN — Cassandra, HBase
+  Use when: millions of writes per day, query by ID + date range
+  Example: transaction logs, IoT sensor data, clickstream
+  Key insight: define a partition key (customerID) + sort key (date)
+               → all of one customer&#x27;s data lives together, range queries are instant
+  ← CORRECT ANSWER for: &quot;millions of transactions, query by customerID and date range&quot;
+
+DOCUMENT NoSQL — MongoDB
+  Use when: flexible/nested data, structure varies per record
+  Example: user profiles, product catalogs, CMS content
+  Query style: find by field, no rigid schema required
+
+KEY-VALUE — Redis, DynamoDB
+  Use when: ultra-fast single-key lookups, caching, session storage
+  Example: shopping cart, leaderboard, real-time cache
+  Query style: get/set by exact key only — no range queries
+
+GRAPH — Neo4j
+  Use when: data is about relationships between entities
+  Example: social networks, fraud detection, recommendation engines
+
+FLAT FILE / CSV
+  Use when: one-time export, no queries needed, simple data transfer
+  Eliminated immediately if the question mentions querying or scale
+
+ELIMINATION CHEAT SHEET:
+  &quot;millions of writes&quot; + &quot;query by ID + date range&quot; → Columnar (Cassandra)
+  &quot;complex relationships&quot; / &quot;joins&quot;                 → Relational
+  &quot;flexible structure&quot; / &quot;nested data&quot;              → Document NoSQL
+  &quot;super fast lookup&quot; / &quot;cache&quot;                     → Key-Value
+  &quot;who knows who&quot; / &quot;fraud&quot;                         → Graph
+  &quot;export&quot; / &quot;no queries&quot;                           → Flat file</code></pre></div></div></div>
+<div class="section" id="limiting-rows">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">LIMITING ROWS</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   SELECT TOP 5 * FROM employees ORDER BY salary DESC;
+MySQL:    SELECT * FROM employees ORDER BY salary DESC LIMIT 5;
+
+TOP goes right after SELECT, before columns.
+LIMIT goes at the very end of the query.</code></pre></div></div></div>
+<div class="section" id="order-by-inside-a-subquery">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">ORDER BY INSIDE A SUBQUERY</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL: ORDER BY inside a subquery is valid when paired with TOP.
+MySQL:  ORDER BY inside a subquery without LIMIT is IGNORED.
+        The TOP N + REORDER pattern must be rewritten for MySQL:
+
+MySQL version of &quot;5 most recent events, displayed oldest-first&quot;:
+
+SELECT *
+FROM (
+    SELECT e.title, e.datetime, o.name, o.email_address
+    FROM events e
+    JOIN owners o ON e.email_address = o.email_address
+    ORDER BY e.datetime DESC
+    LIMIT 5                      -- LIMIT required or ORDER BY is ignored
+) AS recent_events
+ORDER BY datetime ASC;
+
+Rule: if you ORDER BY inside a MySQL subquery, always pair it with LIMIT.</code></pre></div></div></div>
+<div class="section" id="union-limit-wrap-in-parentheses-mysql-quirk">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">UNION + LIMIT — WRAP IN PARENTHESES (MySQL quirk)</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>When combining UNION with LIMIT, each query must be wrapped in ().
+Without (), MySQL applies LIMIT to the whole UNION, not each piece.
+
+WRONG (MySQL ignores ORDER BY / LIMIT on individual queries):
+SELECT city FROM station ORDER BY CHAR_LENGTH(city) ASC  LIMIT 1
+UNION
+SELECT city FROM station ORDER BY CHAR_LENGTH(city) DESC LIMIT 1;
+
+CORRECT:
+(SELECT city FROM station ORDER BY CHAR_LENGTH(city) ASC  LIMIT 1)
+UNION
+(SELECT city FROM station ORDER BY CHAR_LENGTH(city) DESC LIMIT 1);
+
+MS SQL does not have this restriction.</code></pre></div></div></div>
+<div class="section" id="pagination-skip-n-rows-return-next-m">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">PAGINATION (skip N rows, return next M)</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   SELECT * FROM employees ORDER BY id OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;
+MySQL:    SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;
+
+Both skip 20 rows and return the next 10.
+MySQL shorthand: LIMIT 10 OFFSET 20  OR  LIMIT 20, 10  (skip, take)</code></pre></div></div></div>
+<div class="section" id="current-date-time">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">CURRENT DATE / TIME</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   GETDATE()        -- returns current datetime
+MySQL:    NOW()            -- same behavior
+
+SELECT GETDATE();          -- MS SQL
+SELECT NOW();              -- MySQL</code></pre></div></div></div>
+<div class="section" id="date-arithmetic">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">DATE ARITHMETIC</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>Add 7 days to a date:
+MS SQL:   DATEADD(day, 7, hire_date)
+MySQL:    DATE_ADD(hire_date, INTERVAL 7 DAY)
+
+Difference between two dates (in days):
+MS SQL:   DATEDIFF(day, start_date, end_date)
+MySQL:    DATEDIFF(end_date, start_date)      ← argument order is REVERSED</code></pre></div></div></div>
+<div class="section" id="string-length">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">STRING LENGTH</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   LEN(name)
+MySQL:    LENGTH(name)     -- counts bytes, not always chars for multi-byte
+          CHAR_LENGTH(name)-- counts characters (safer for unicode)</code></pre></div></div></div>
+<div class="section" id="null-replacement">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">NULL REPLACEMENT</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>Return a fallback value when a column is NULL:
+MS SQL:   ISNULL(column, &#x27;fallback&#x27;)
+MySQL:    IFNULL(column, &#x27;fallback&#x27;)
+
+COALESCE(column, &#x27;fallback&#x27;) works in BOTH — safest to use when
+writing queries you might run on either platform.</code></pre></div></div></div>
+<div class="section" id="string-concatenation">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">STRING CONCATENATION</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   first_name + &#x27; &#x27; + last_name          -- + operator
+MySQL:    CONCAT(first_name, &#x27; &#x27;, last_name)    -- function only
+
+CONCAT() works in both — use it to stay portable.</code></pre></div></div></div>
+<div class="section" id="quoting-column-table-names-with-spaces">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">QUOTING COLUMN / TABLE NAMES WITH SPACES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL:   [column name]     -- square brackets
+MySQL:    `column name`     -- backticks
+
+Best practice: avoid spaces in names entirely so this never matters.</code></pre></div></div></div>
+<div class="section" id="quick-swap-cheat-card">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#f9e2af">MS SQL vs MySQL</span><span class="sec-title">QUICK SWAP CHEAT CARD</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>MS SQL                           →  MySQL
+-------                             -----
+TOP N                            →  LIMIT N  (move to end of query)
+ORDER BY inside subquery         →  ORDER BY + LIMIT inside subquery
+UNION with LIMIT (no parens)     →  (query1 LIMIT n) UNION (query2 LIMIT n)
+OFFSET n ROWS FETCH NEXT m ONLY  →  LIMIT m OFFSET n
+GETDATE()                        →  NOW()
+DATEADD(day, n, col)             →  DATE_ADD(col, INTERVAL n DAY)
+DATEDIFF(day, start, end)        →  DATEDIFF(end, start)  ← args flipped
+LEN(col)                         →  LENGTH(col)  or  CHAR_LENGTH(col)
+ISNULL(col, fallback)            →  IFNULL(col, fallback)
+col1 + &#x27; &#x27; + col2                →  CONCAT(col1, &#x27; &#x27;, col2)
+[column name]                    →  `column name`</code></pre></div></div></div>
+<div class="section" id="type-1-pattern-recognition">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Reasoning</span><span class="sec-title">TYPE 1: PATTERN RECOGNITION</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# Find the rule, then apply it.
+#
+# 2, 4, 8, 16, ___       → 32    (×2 each time)
+# 1, 4, 9, 16, ___       → 25    (squares: 1², 2², 3², 4², 5²)
+# A, C, E, G, ___        → I     (skip every other letter)
+# 1, 1, 2, 3, 5, 8, ___  → 13    (Fibonacci: add previous two)
+#
+# How to find the rule:
+#   - Write out differences between each pair
+#   - Check if it&#x27;s addition, multiplication, squares, or alternating</code></pre></div></div></div>
+<div class="section" id="type-2-logical-deduction">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Reasoning</span><span class="sec-title">TYPE 2: LOGICAL DEDUCTION</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# &quot;All A are B&quot; does NOT mean &quot;All B are A&quot;
+#
+# All managers earn &gt; $80k.        &quot;Some engineers know Python.&quot;
+# Sarah earns $65k.                Alex knows Python.
+# → Sarah is NOT a manager. ✓      → Can&#x27;t determine if Alex is an engineer. ✓
+#
+# Watch for: &quot;some&quot;, &quot;all&quot;, &quot;only&quot;, &quot;none&quot;, &quot;not&quot; — they change everything.
+# When unsure: test with a concrete example to check if the logic holds.</code></pre></div></div></div>
+<div class="section" id="type-3-word-problems-math-reasoning">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Reasoning</span><span class="sec-title">TYPE 3: WORD PROBLEMS / MATH REASONING</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# Rate problems:
+#   Speed = Distance ÷ Time
+#   Train goes 120 miles in 2 hrs → speed = 60 mph
+#   Time to go 300 miles = 300 ÷ 60 = 5 hours
+#
+# Percentage tricks:
+#   &quot;20% discount&quot; → you have 80% left (don&#x27;t subtract from discounted price)
+#   Item costs $80 after 20% discount → $80 = 80% of original
+#   Original = 80 ÷ 0.8 = $100
+#
+# Quick checklist for any reasoning problem:
+#   1. Read slowly — tricks hide in &quot;some&quot;, &quot;all&quot;, &quot;only&quot;, &quot;not&quot;
+#   2. Sequences — write out differences between each pair
+#   3. Logic — use a concrete example to test the rule
+#   4. Math — identify: what do I know? what do I need? what connects them?</code></pre></div></div></div>
+<div class="section" id="core-structure-of-an-effective-prompt">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Prompt Engineering</span><span class="sec-title">CORE STRUCTURE OF AN EFFECTIVE PROMPT</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# 1. ROLE       — tell the AI who it is
+# 2. CONTEXT    — give relevant background
+# 3. TASK       — be specific about what you want
+# 4. FORMAT     — tell it how to respond
+# 5. CONSTRAINTS — set limits (length, tone, what to avoid)</code></pre></div></div></div>
+<div class="section" id="weak-vs-strong-examples">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Prompt Engineering</span><span class="sec-title">WEAK vs STRONG EXAMPLES</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# WEAK:
+#   &quot;Write an email about the meeting.&quot;
+#
+# STRONG:
+#   &quot;You are a professional business writer. Write a concise follow-up
+#   email to a client after a 30-minute product demo. The client showed
+#   interest in the pricing tier. Tone: friendly but professional.
+#   Length: under 150 words. Include a clear call to action.&quot;
+#
+# ---
+#
+# WEAK:
+#   &quot;Fix my code.&quot;
+#
+# STRONG:
+#   &quot;You are a Python expert. The following function is supposed to return
+#   the most frequent item in a list, but it always returns None. Identify
+#   the bug and explain why it happens. Show the corrected version.&quot;
+#
+# ---
+#
+# WEAK:
+#   &quot;Summarize this article.&quot;
+#
+# STRONG:
+#   &quot;Summarize the following article in 3 bullet points. Each bullet
+#   should be one sentence. Focus on business impact, not technical
+#   details. Audience: executive with no technical background.&quot;</code></pre></div></div></div>
+<div class="section" id="key-pointers">
+<div class="sec-hdr" onclick="toggle(this)"><span class="tag" style="color:#cba6f7">Prompt Engineering</span><span class="sec-title">KEY POINTERS</span><span class="arrow">&#9660;</span></div>
+<div class="sec-body"><div class="cw"><button class="cp" onclick="cp(this)">Copy</button><pre><code>#
+# 1. Be specific about output format
+#    → &quot;bullet points&quot;, &quot;a table&quot;, &quot;JSON&quot;, &quot;3 sentences&quot;, &quot;step-by-step&quot;
+#
+# 2. Give an example when possible
+#    → &quot;like this: [example]&quot; dramatically improves results
+#
+# 3. Assign a role
+#    → &quot;You are a senior data analyst...&quot; sets expertise and tone
+#
+# 4. Break complex asks into steps
+#    → &quot;First do X, then do Y&quot; beats one vague ask
+#
+# 5. Say what to avoid
+#    → &quot;Do not use jargon&quot;, &quot;Do not include an intro or outro&quot;
+#
+# 6. Add constraints
+#    → length, tone, reading level, format all help narrow the output</code></pre></div></div></div>
+
+</main>
+<script>const PROBLEMS={"variables": [{"type": "code", "q": "Print the data type of 42.", "starter": "print(type(42))", "expected": "<class 'int'>", "hint": "Use type() wrapped in print()"}, {"type": "code", "q": "Create x = 9.5 and print its type.", "starter": "x = 9.5\nprint(type(x))", "expected": "<class 'float'>", "hint": "Assign then print(type(x))"}, {"type": "code", "q": "Print the sum of 3 + 7.", "starter": "print(3 + 7)", "expected": "10", "hint": "Just print(3 + 7)"}], "if-elif-else": [{"type": "code", "q": "score = 85. Print 'B' if >= 80, else 'C'.", "starter": "score = 85\n# your code here", "expected": "B", "hint": "if score >= 80: print('B')"}, {"type": "code", "q": "x = 5. Print 'big' if > 10, 'med' if > 3, else 'small'.", "starter": "x = 5\n# your code here", "expected": "med", "hint": "Use if/elif/else"}, {"type": "code", "q": "n = -3. Print 'neg', 'zero', or 'pos'.", "starter": "n = -3\n# your code here", "expected": "neg", "hint": "if n < 0: print('neg')"}], "for-loops": [{"type": "code", "q": "Print numbers 1 to 5, one per line.", "starter": "for i in range(1, 6):\n    pass", "expected": "1\n2\n3\n4\n5", "hint": "range(1, 6) gives 1,2,3,4,5"}, {"type": "code", "q": "Print each fruit in ['apple','banana','cherry'].", "starter": "fruits = ['apple','banana','cherry']\n# your code here", "expected": "apple\nbanana\ncherry", "hint": "for fruit in fruits: print(fruit)"}, {"type": "code", "q": "Print squares of 1-4 (1, 4, 9, 16).", "starter": "for i in range(1, 5):\n    pass", "expected": "1\n4\n9\n16", "hint": "print(i ** 2) or print(i * i)"}], "functions": [{"type": "code", "q": "Write add(a, b) that returns a+b. Print add(3, 4).", "starter": "def add(a, b):\n    pass\n\nprint(add(3, 4))", "expected": "7", "hint": "return a + b"}, {"type": "code", "q": "Write double(n) that returns n*2. Print double(7).", "starter": "def double(n):\n    pass\n\nprint(double(7))", "expected": "14", "hint": "return n * 2"}, {"type": "code", "q": "Write is_even(n) that returns True if even. Print is_even(4).", "starter": "def is_even(n):\n    pass\n\nprint(is_even(4))", "expected": "True", "hint": "return n % 2 == 0"}], "lists": [{"type": "code", "q": "Start with [1,2,3]. Append 4, then print the list.", "starter": "numbers = [1, 2, 3]\n# append 4\nprint(numbers)", "expected": "[1, 2, 3, 4]", "hint": "numbers.append(4)"}, {"type": "code", "q": "Print the last item of [5, 10, 15, 20].", "starter": "nums = [5, 10, 15, 20]\n# your code here", "expected": "20", "hint": "Use index -1 for the last item"}, {"type": "code", "q": "Print the length of ['a','b','c','d','e'].", "starter": "letters = ['a','b','c','d','e']\n# your code here", "expected": "5", "hint": "len() counts items"}], "dictionaries": [{"type": "code", "q": "Create person = {'name':'Alex','age':25}. Print the name.", "starter": "person = {'name': 'Alex', 'age': 25}\n# your code here", "expected": "Alex", "hint": "person['name']"}, {"type": "code", "q": "Count occurrences in ['a','b','a','c','a']. Print counts dict.", "starter": "letters = ['a','b','a','c','a']\ncounts = {}\n# your code here\nprint(counts)", "expected": "{'a': 3, 'b': 1, 'c': 1}", "hint": "Use counts.get(l, 0) + 1"}, {"type": "code", "q": "Loop over {'x':1,'y':2} and print each key: value pair.", "starter": "d = {'x': 1, 'y': 2}\n# your code here", "expected": "x : 1\ny : 2", "hint": "Use d.items()"}], "strings": [{"type": "code", "q": "Reverse the string 'hello' using slice notation.", "starter": "s = 'hello'\n# your code here", "expected": "olleh", "hint": "s[::-1] reverses any string"}, {"type": "code", "q": "Print 'hello world' in title case.", "starter": "s = 'hello world'\n# your code here", "expected": "Hello World", "hint": "Use .title()"}, {"type": "code", "q": "Count how many times 'l' appears in 'hello world'.", "starter": "s = 'hello world'\n# your code here", "expected": "3", "hint": "Use .count()"}], "tuples-zip": [{"type": "code", "q": "Print the result of list(zip('abc', 'xyz')).", "starter": "# your code here", "expected": "[('a', 'x'), ('b', 'y'), ('c', 'z')]", "hint": "zip pairs elements by position"}, {"type": "code", "q": "Create tuple t = (10, 20, 30). Print t[1].", "starter": "t = (10, 20, 30)\n# your code here", "expected": "20", "hint": "Index 1 is the second item"}, {"type": "code", "q": "Zip [1,2,3] with ['a','b','c'] and print each pair.", "starter": "# your code here", "expected": "1 a\n2 b\n3 c", "hint": "Unpack pairs with for num, letter in zip(...)"}], "list---sliding-window": [{"type": "code", "q": "Convert 'hello' to a list using list(). Print the result.", "starter": "# your code here", "expected": "['h', 'e', 'l', 'l', 'o']", "hint": "list('hello') splits into individual chars"}, {"type": "code", "q": "Turn 'stacey' into a list, capitalise index 0, rejoin and print.", "starter": "chars = list('stacey')\n# your code here", "expected": "Stacey", "hint": "list(), modify, then ''.join()"}, {"type": "code", "q": "Count overlapping 'ab' in 'ababab' (answer: 3).", "starter": "s = 'ababab'\ncount = 0\nstart = 0\n# your code here\nprint(count)", "expected": "3", "hint": "Move start by 1 (not 2) to catch overlaps"}], "while-true-break": [{"type": "code", "q": "Count how many times 'a' appears in 'banana' using find() + while True.", "starter": "s = 'banana'\ncount = 0\nstart = 0\n# your code here\nprint(count)", "expected": "3", "hint": "find() returns -1 when not found — use that as the break condition"}, {"type": "code", "q": "Start x=1. Double x until x > 100. Print x.", "starter": "x = 1\n# your code here\nprint(x)", "expected": "128", "hint": "Double x, then check if > 100, then break"}], "odd-even": [{"type": "code", "q": "Print 'even' or 'odd' for n = 7.", "starter": "n = 7\n# your code here", "expected": "odd", "hint": "% 2 == 0 means even"}, {"type": "code", "q": "Print all even numbers from 1 to 10 (one per line).", "starter": "for i in range(1, 11):\n    pass  # your code here", "expected": "2\n4\n6\n8\n10", "hint": "Filter with if i % 2 == 0"}], "division-operators": [{"type": "code", "q": "Print the result of 17 // 5.", "starter": "# your code here", "expected": "3", "hint": "// is floor division — drops the remainder"}, {"type": "code", "q": "Print the remainder of 17 % 5.", "starter": "# your code here", "expected": "2", "hint": "% returns the remainder"}, {"type": "code", "q": "Print the result of 7 / 2.", "starter": "# your code here", "expected": "3.5", "hint": "/ always returns a float"}], "sorting": [{"type": "code", "q": "Sort [5,2,8,1,9] and print it.", "starter": "nums = [5,2,8,1,9]\n# your code here\nprint(nums)", "expected": "[1, 2, 5, 8, 9]", "hint": ".sort() modifies the list in place"}, {"type": "code", "q": "Sort ['banana','apple','cherry'] alphabetically and print.", "starter": "words = ['banana','apple','cherry']\n# your code here\nprint(words)", "expected": "['apple', 'banana', 'cherry']", "hint": ".sort() works on strings too"}, {"type": "code", "q": "Sort ['fig','banana','kiwi','apple'] by length and print.", "starter": "words = ['fig','banana','kiwi','apple']\n# your code here\nprint(words)", "expected": "['fig', 'kiwi', 'apple', 'banana']", "hint": "Use key=len"}], "pattern-string-compression-run-length-encoding-": [{"type": "mc", "q": "What does 'aabccc' compress to using run-length encoding?", "options": ["a2bc3", "aabccc", "2a1b3c", "a2b1c3"], "correct": 0, "hint": "Count consecutive runs: aa=a2, b=b, ccc=c3", "explanation": "aa→a2, b stays b (count 1 not shown), ccc→c3 = 'a2bc3'"}, {"type": "mc", "q": "Why does the compression loop start at index 1, not 0?", "options": ["To compare s[i] with s[i-1] (the previous char)", "Strings are 1-indexed", "To skip the first character", "range() starts at 1 by default"], "correct": 0, "hint": "Look at the condition inside the loop", "explanation": "The loop checks s[i] == s[i-1], so index 0 is needed as the lookback — the loop starts at 1."}], "pattern-hashmap-find-first-duplicate": [{"type": "code", "q": "Find the first duplicate in [2,3,5,3,7,2]. Print it.", "starter": "def first_dup(nums):\n    seen = {}\n    for n in nums:\n        # your code here\n    return -1\n\nprint(first_dup([2,3,5,3,7,2]))", "expected": "3", "hint": "Use a dict to track what you've seen"}], "pattern-hashmap-find-most-frequent": [{"type": "code", "q": "Find the most frequent item in ['a','b','a','c','a']. Print it.", "starter": "items = ['a','b','a','c','a']\ncounts = {}\n# your code here", "expected": "a", "hint": "Count with a dict, then use max() with key=counts.get"}], "select-where-order-by": [{"type": "mc", "q": "Which ORDER BY clause sorts by the last 3 characters of a name?", "options": ["ORDER BY RIGHT(name, 3)", "ORDER BY name DESC", "ORDER BY LEFT(name, 3)", "ORDER BY SUBSTR(name, -3)"], "correct": 0, "hint": "RIGHT(col, n) returns the last n characters", "explanation": "RIGHT(name, 3) extracts the last 3 chars, which can then be sorted alphabetically."}, {"type": "mc", "q": "What does ORDER BY salary DESC do?", "options": ["Sorts largest salary first", "Sorts smallest salary first", "Removes duplicate salaries", "Filters out NULL salaries"], "correct": 0, "hint": "DESC = descending = largest first", "explanation": "DESC sorts in descending order — highest value comes first."}], "sql-execution-order-important-this-explains-where-vs-having-": [{"type": "mc", "q": "Why can't you use COUNT(*) in a WHERE clause?", "options": ["COUNT doesn't exist yet at the WHERE stage — grouping hasn't happened", "WHERE doesn't support aggregate functions", "COUNT requires a column alias first", "WHERE runs after SELECT"], "correct": 0, "hint": "Think about the 6-step execution order", "explanation": "WHERE filters rows BEFORE GROUP BY runs, so COUNT(*) hasn't been calculated yet. Use HAVING instead."}, {"type": "mc", "q": "Which runs first: WHERE or HAVING?", "options": ["WHERE runs first", "HAVING runs first", "They run at the same time", "It depends on the database"], "correct": 0, "hint": "FROM → WHERE → GROUP BY → HAVING", "explanation": "WHERE filters individual rows (step 2). HAVING filters groups (step 4), after GROUP BY."}], "joins": [{"type": "mc", "q": "INNER JOIN vs LEFT JOIN — what's the key difference?", "options": ["INNER JOIN drops non-matching rows; LEFT JOIN keeps all rows from the left table", "LEFT JOIN drops non-matching rows; INNER JOIN keeps all rows", "They are identical", "INNER JOIN is faster, LEFT JOIN is slower"], "correct": 0, "hint": "What happens when no match is found on the right?", "explanation": "INNER JOIN only returns rows with a match in BOTH tables. LEFT JOIN keeps all left-table rows and puts NULL where there's no right-table match."}, {"type": "mc", "q": "When do you use a RANGE JOIN (BETWEEN)?", "options": ["When there's no shared ID column — you join on a value falling within a range", "When you want to join more than 2 tables", "When matching on multiple columns", "When the tables have duplicate rows"], "correct": 0, "hint": "Think: grades table with min_mark and max_mark", "explanation": "A range join matches rows where a value falls inside a band, e.g. marks BETWEEN min_mark AND max_mark."}], "union-stack-two-query-results-into-one-list": [{"type": "mc", "q": "UNION vs JOIN — what's the difference?", "options": ["UNION stacks rows top-to-bottom; JOIN adds columns side-by-side", "JOIN stacks rows; UNION adds columns", "They do the same thing", "UNION only works with identical tables"], "correct": 0, "hint": "Think: taller table vs wider table", "explanation": "UNION combines rows vertically (more rows, same columns). JOIN combines columns horizontally (more columns, same rows)."}, {"type": "mc", "q": "What does UNION ALL do differently from UNION?", "options": ["Keeps duplicate rows; UNION removes them", "Removes duplicates; UNION keeps them", "Runs faster but returns fewer rows", "Works across different databases"], "correct": 0, "hint": "UNION deduplicates; UNION ALL does not", "explanation": "UNION removes duplicate rows automatically. UNION ALL keeps everything, including identical rows from both queries."}], "big-o-complexity-reasoning": [{"type": "mc", "q": "What is the Big O of a loop inside a loop?", "options": ["O(n²)", "O(n)", "O(log n)", "O(n log n)"], "correct": 0, "hint": "n × n = ?", "explanation": "A nested loop runs n × n times in the worst case, giving O(n²) — quadratic time."}, {"type": "mc", "q": "Why is a dict lookup faster than searching a list inside a loop?", "options": ["Dict lookup is O(1); list search is O(n) — so dict loop = O(n), list loop = O(n²)", "Lists are always faster", "Dicts sort automatically", "Lists use more memory"], "correct": 0, "hint": "What is the complexity of 'in' for each?", "explanation": "'key in dict' is O(1). 'item in list' is O(n). Inside a loop: O(n)*O(1)=O(n) vs O(n)*O(n)=O(n²)."}]};
+
+function toggle(hdr){
+  var s=hdr.closest('.section');
+  s.classList.toggle('collapsed');
+  var c=JSON.parse(localStorage.getItem('cs')||'{}');
+  c[s.id]=s.classList.contains('collapsed');
+  localStorage.setItem('cs',JSON.stringify(c));
+}
+function cp(btn){
+  var t=btn.nextElementSibling.querySelector('code').innerText;
+  navigator.clipboard.writeText(t).then(function(){
+    btn.textContent='Copied!';
+    setTimeout(function(){btn.textContent='Copy'},1500);
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var c=JSON.parse(localStorage.getItem('cs')||'{}');
+  document.querySelectorAll('.section').forEach(function(s){
+    if(c[s.id])s.classList.add('collapsed');
+  });
+});
+document.getElementById('search').addEventListener('input',function(){
+  var q=this.value.toLowerCase().trim();
+  document.querySelectorAll('.section').forEach(function(s){
+    if(!q){s.classList.remove('hidden');return;}
+    var title=s.querySelector('.sec-title').textContent.toLowerCase();
+    var code=s.querySelector('pre')?s.querySelector('pre').textContent.toLowerCase():'';
+    s.classList.toggle('hidden',!title.includes(q)&&!code.includes(q));
+  });
+  document.querySelectorAll('.toc-group').forEach(function(g){
+    var links=g.querySelectorAll('.toc-link');
+    var any=[].some.call(links,function(l){
+      var t=document.getElementById(l.getAttribute('href').slice(1));
+      return t&&!t.classList.contains('hidden');
+    });
+    g.style.display=(any||!q)?'':'none';
+  });
+});
+function collapseAll(){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.add('collapsed')});
+  saveAll(true);
+}
+function expandAll(){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('collapsed')});
+  saveAll(false);
+}
+function saveAll(v){
+  var c={};
+  document.querySelectorAll('.section').forEach(function(s){c[s.id]=v});
+  localStorage.setItem('cs',JSON.stringify(c));
+}
+window.addEventListener('scroll',function(){
+  var cur='';
+  document.querySelectorAll('.section:not(.hidden)').forEach(function(s){
+    if(s.getBoundingClientRect().top<=80)cur=s.id;
+  });
+  document.querySelectorAll('.toc-link').forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+cur);
+  });
+});
+
+// ── PRACTICE MODE ────────────────────────────────────────────
+var _pyodide=null, _pyodideLoading=false, _pyodideCallbacks=[];
+function getPyodide(cb){
+  if(_pyodide){cb(_pyodide);return;}
+  _pyodideCallbacks.push(cb);
+  if(_pyodideLoading)return;
+  _pyodideLoading=true;
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';
+  s.onload=function(){
+    loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/'}).then(function(py){
+      _pyodide=py;
+      _pyodideCallbacks.forEach(function(fn){fn(py)});
+      _pyodideCallbacks=[];
+    });
+  };
+  document.head.appendChild(s);
+}
+
+var _pracState={};
+function openPractice(id,btn){
+  var panel=document.getElementById('pp-'+id);
+  if(panel.classList.contains('hidden')){
+    panel.classList.remove('hidden');
+    btn.textContent='Close Practice';
+    if(!_pracState[id])_pracState[id]={idx:0};
+    loadProblem(id);
+  } else {
+    panel.classList.add('hidden');
+    btn.textContent='Practice';
+  }
+}
+function loadProblem(id){
+  if(!PROBLEMS[id]||!PROBLEMS[id].length)return;
+  var state=_pracState[id];
+  var probs=PROBLEMS[id];
+  var p=probs[state.idx];
+  var panel=document.getElementById('pp-'+id);
+  panel.querySelector('.prob-num').textContent='Problem '+(state.idx+1)+' of '+probs.length;
+  panel.querySelector('.prob-q').textContent=p.q;
+  panel.querySelector('.prac-hint').style.display='none';
+  panel.querySelector('.prac-hint').textContent='';
+  var out=panel.querySelector('.prac-output');
+  out.style.display='none'; out.textContent=''; out.className='prac-output';
+  if(p.type==='code'){
+    var codeWrap=panel.querySelector('.code-wrap');
+    var mcWrap=panel.querySelector('.mc-wrap');
+    codeWrap.style.display=''; mcWrap.style.display='none';
+    panel.querySelector('.code-area').value=p.starter||'';
+  } else {
+    var codeWrap=panel.querySelector('.code-wrap');
+    var mcWrap=panel.querySelector('.mc-wrap');
+    codeWrap.style.display='none'; mcWrap.style.display='';
+    var opts=mcWrap.querySelector('.mc-options');
+    opts.innerHTML='';
+    p.options.forEach(function(opt,i){
+      var btn=document.createElement('button');
+      btn.className='mc-opt'; btn.textContent=opt;
+      btn.onclick=function(){checkMC(id,i)};
+      opts.appendChild(btn);
+    });
+  }
+}
+function checkMC(id,chosen){
+  var p=PROBLEMS[id][_pracState[id].idx];
+  var panel=document.getElementById('pp-'+id);
+  var btns=panel.querySelectorAll('.mc-opt');
+  btns.forEach(function(b,i){
+    b.onclick=null;
+    if(i===p.correct)b.classList.add('correct');
+    else if(i===chosen&&chosen!==p.correct)b.classList.add('wrong');
+  });
+  var out=panel.querySelector('.prac-output');
+  out.style.display='block';
+  if(chosen===p.correct){
+    out.className='prac-output correct';
+    out.textContent='Correct! '+p.explanation;
+  } else {
+    out.className='prac-output wrong';
+    out.textContent='Not quite. '+p.explanation;
+  }
+}
+function runCode(id){
+  var panel=document.getElementById('pp-'+id);
+  var code=panel.querySelector('.code-area').value;
+  var out=panel.querySelector('.prac-output');
+  out.style.display='block'; out.className='prac-output';
+  out.textContent='Loading Python runtime...';
+  getPyodide(function(py){
+    try{
+      py.runPython('import sys,io\nsys.stdout=io.StringIO()');
+      py.runPython(code);
+      var result=py.runPython('sys.stdout.getvalue()').trim();
+      var expected=(PROBLEMS[id]&&PROBLEMS[id][_pracState[id].idx].expected)||'';
+      if(result===expected){
+        out.className='prac-output correct';
+        out.textContent='Correct! Your output: '+result;
+      } else {
+        out.className='prac-output wrong';
+        out.textContent='Not quite. Your output: '+(result||'(nothing)')+' | Expected: '+expected;
+      }
+    } catch(e){
+      out.className='prac-output error';
+      out.textContent='Error: '+e.message;
+    }
+  });
+}
+function showHint(id){
+  var panel=document.getElementById('pp-'+id);
+  var p=PROBLEMS[id][_pracState[id].idx];
+  var h=panel.querySelector('.prac-hint');
+  h.textContent='Hint: '+p.hint;
+  h.style.display='block';
+}
+function nextProblem(id){
+  var probs=PROBLEMS[id]||[];
+  _pracState[id].idx=(_pracState[id].idx+1)%probs.length;
+  loadProblem(id);
+}
+</script>
+</body></html>

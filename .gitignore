@@ -1,0 +1,7 @@
+.sf/
+.sfdx/
+.cursor/
+.DS_Store
+__pycache__/
+*.pyc
+.env
